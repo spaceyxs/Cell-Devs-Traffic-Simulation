@@ -1,0 +1,66 @@
+{
+    "scenario": {
+    "shape": [50, 2],
+    "origin": [0, 0],
+    "wrapped": false
+  },
+  "cells": {
+    "default": {
+      "delay": "transport",
+      "model": "nasch",
+      "state": { 
+        "hasVehicle": false,
+        "roadState":{
+          "maxSpeedLimit": 3,
+          "cellInMeters": 7.5
+        }, 
+        "vehicleState":{
+          "speed": -1,
+          "vehicleType": 0
+        }
+        
+      },
+        "neighborhood": [
+        {"type": "moore", "range": 5 }
+      ]
+    },
+    "vehicle_type_slow": {
+      "state": { 
+        "hasVehicle": true,
+        "roadState":{
+          "maxSpeedLimit": 3,
+          "cellInMeters": 7.5
+        },  
+        "vehicleState":{
+          "speed": 1,
+          "vehicleType": 0
+        }
+        
+      },
+      "cell_map": [[18, 0], [40, 1]]
+    },
+    "vehicle_type_fast": {
+      "state": { 
+        "hasVehicle": true, 
+        "roadState":{
+          "maxSpeedLimit": 3,
+          "cellInMeters": 7.5
+        }, 
+        "vehicleState":{
+          "speed": 3,
+          "vehicleType": 0
+        }
+        
+      },
+      "cell_map": [[10, 0], [1, 1]]
+    }
+  },
+    "viewer": [
+    {
+      "colors": [[40, 40, 40],[255, 0, 0]],
+      "breaks": [0, 0.5, 1],
+      "field": "hasVehicle"
+    }
+    
+  ]
+}
